@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -61,8 +62,11 @@ export default function Index() {
                 size="lg"
                 className="rounded-full px-6"
                 variant="gradient"
+                asChild
               >
-                Get Started <ArrowRight className="ml-1 h-4 w-4" />
+                <Link to="/pricing">
+                  Get Started <ArrowRight className="ml-1 h-4 w-4" />
+                </Link>
               </Button>
             </div>
             <div className="flex items-center gap-6 pt-4 text-sm text-muted-foreground">
@@ -407,8 +411,8 @@ export default function Index() {
             that happen.
           </p>
           <div className="mt-6 flex justify-center">
-            <Button size="lg" className="rounded-full px-8" variant="gradient">
-              Get Started Today
+            <Button size="lg" className="rounded-full px-8" variant="gradient" asChild>
+              <Link to="/pricing">Get Started Today</Link>
             </Button>
           </div>
         </div>
