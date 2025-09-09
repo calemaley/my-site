@@ -1,43 +1,82 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 
 export default function Pricing() {
   const plans = [
-    { name: "Starter", price: "$199.99", features: ["Website", "Live Chat"], highlight: false },
-    { name: "Growth", price: "$299.99", features: ["Website", "CRM", "Lead Generation"], highlight: true },
-    { name: "Premium", price: "$499.99", features: ["Website", "CRM", "Live Chat", "Analytics", "Forum"], highlight: false },
+    {
+      name: "Starter",
+      price: "$199.99",
+      features: ["Website", "Live Chat"],
+      highlight: false,
+    },
+    {
+      name: "Growth",
+      price: "$299.99",
+      features: ["Website", "CRM", "Lead Generation"],
+      highlight: true,
+    },
+    {
+      name: "Premium",
+      price: "$499.99",
+      features: ["Website", "CRM", "Live Chat", "Analytics", "Forum"],
+      highlight: false,
+    },
   ];
   return (
     <main className="py-16">
       <div className="container">
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-12">Simple, Transparent Pricing</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-12">
+          Simple, Transparent Pricing
+        </h1>
         <div className="grid gap-6 lg:grid-cols-3 motion-safe:animate-fade-up">
           {plans.map((plan) => (
-            <Card key={plan.name} className={plan.highlight ? "border-teal-500 shadow-lg" : ""}>
+            <Card
+              key={plan.name}
+              className={plan.highlight ? "border-teal-500 shadow-lg" : ""}
+            >
               <CardHeader>
                 <CardTitle className="flex items-baseline justify-between">
                   <span>{plan.name}</span>
-                  <span className="text-3xl font-extrabold">{plan.price}<span className="text-base font-medium text-muted-foreground">/month</span></span>
+                  <span className="text-3xl font-extrabold">
+                    {plan.price}
+                    <span className="text-base font-medium text-muted-foreground">
+                      /month
+                    </span>
+                  </span>
                 </CardTitle>
                 <CardDescription>
                   {plan.name === "Starter" && "Includes: Website + Live Chat"}
-                  {plan.name === "Growth" && "Includes: Website + CRM + Lead Generation"}
-                  {plan.name === "Premium" && "Includes: Website + CRM + Live Chat + Analytics + Forum"}
+                  {plan.name === "Growth" &&
+                    "Includes: Website + CRM + Lead Generation"}
+                  {plan.name === "Premium" &&
+                    "Includes: Website + CRM + Live Chat + Analytics + Forum"}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-600" /> {f}</li>
+                    <li key={f} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-teal-600" /> {f}
+                    </li>
                   ))}
                 </ul>
-                <Button className="mt-6 w-full rounded-full" variant="gradient">Get Started</Button>
+                <Button className="mt-6 w-full rounded-full" variant="gradient">
+                  Get Started
+                </Button>
               </CardContent>
             </Card>
           ))}
         </div>
-        <p className="mt-6 text-center text-sm text-muted-foreground">No free trial. Cancel anytime.</p>
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          No free trial. Cancel anytime.
+        </p>
       </div>
     </main>
   );

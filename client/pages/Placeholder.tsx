@@ -8,7 +8,8 @@ export default function Placeholder({ title }: { title: ReactNode }) {
           {title}
         </h1>
         <p className="mt-4 text-muted-foreground">
-          This page is a placeholder. Tell me what content you want here and I’ll build it to match the brand and style.
+          This page is a placeholder. Tell me what content you want here and
+          I’ll build it to match the brand and style.
         </p>
       </div>
     </section>

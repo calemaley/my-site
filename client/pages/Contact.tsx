@@ -18,8 +18,13 @@ export default function Contact() {
   return (
     <main className="py-16">
       <div className="container max-w-2xl">
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-8">Contact Webora Agency</h1>
-        <form onSubmit={onSubmit} className="space-y-4 motion-safe:animate-fade-up">
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-8">
+          Contact Webora Agency
+        </h1>
+        <form
+          onSubmit={onSubmit}
+          className="space-y-4 motion-safe:animate-fade-up"
+        >
           <div className="grid gap-4 md:grid-cols-2">
             <Input placeholder="First name" required />
             <Input placeholder="Last name" required />
@@ -27,7 +32,12 @@ export default function Contact() {
           <Input type="email" placeholder="Email address" required />
           <Input placeholder="Company (optional)" />
           <Textarea placeholder="How can we help?" rows={6} required />
-          <Button type="submit" className="rounded-full" variant="gradient" disabled={loading}>
+          <Button
+            type="submit"
+            className="rounded-full"
+            variant="gradient"
+            disabled={loading}
+          >
             {loading ? "Sending…" : "Send Message"}
           </Button>
         </form>
