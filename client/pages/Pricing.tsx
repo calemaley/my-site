@@ -15,18 +15,21 @@ export default function Pricing() {
       price: "$199.99",
       features: ["Website", "Live Chat"],
       highlight: false,
+      url: "https://payment.intasend.com/subscriptions/charge/EKO5QYM/plan/",
     },
     {
       name: "Growth",
       price: "$299.99",
       features: ["Website", "CRM", "Lead Generation"],
       highlight: true,
+      url: "https://payment.intasend.com/subscriptions/charge/WY75709/plan/",
     },
     {
       name: "Premium",
       price: "$499.99",
       features: ["Website", "CRM", "Live Chat", "Analytics", "Forum"],
       highlight: false,
+      url: "https://payment.intasend.com/subscriptions/charge/3Y3JRKL/plan/",
     },
   ];
   return (
@@ -67,8 +70,8 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Button className="mt-6 w-full rounded-full" variant="gradient">
-                  Get Started
+                <Button className="mt-6 w-full rounded-full" variant="gradient" asChild>
+                  <a href={plan.url}>Get Started</a>
                 </Button>
               </CardContent>
             </Card>
