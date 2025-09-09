@@ -9,7 +9,16 @@ export default function Footer() {
       <div className="container py-12 grid gap-10 md:grid-cols-4">
         <div className="space-y-4 md:col-span-2">
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
+            <div className="h-8 w-8 rounded-lg overflow-hidden bg-muted">
+              <video
+                className="h-full w-full object-cover"
+                src="https://cdn.builder.io/o/assets%2F21ac9049ad0c4a0a94806f8726fb4dc4%2Fc0c72f9c8af74dd1a83b5d37996f5388?alt=media&token=78a698b5-c3fb-4b3e-a6ca-d187733be85d&apiKey=21ac9049ad0c4a0a94806f8726fb4dc4"
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
+            </div>
             <span className="text-xl font-extrabold tracking-tight">
               Webora Agency
             </span>
