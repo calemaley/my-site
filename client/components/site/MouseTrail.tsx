@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Point { x: number; y: number; }
 
@@ -10,6 +10,7 @@ export default function MouseTrail() {
   const points = useRef<Point[]>(Array.from({ length: TRAIL_LENGTH }, () => ({ x: 0, y: 0 })));
   const raf = useRef<number | null>(null);
   const mounted = useRef(false);
+  const [, setTick] = useState(0);
 
   useEffect(() => {
     mounted.current = true;
@@ -21,15 +22,15 @@ export default function MouseTrail() {
     window.addEventListener("mousemove", onMove);
 
     const animate = () => {
-      // First point follows the cursor
       const pts = points.current;
       pts[0].x += (target.current.x - pts[0].x) * EASE;
       pts[0].y += (target.current.y - pts[0].y) * EASE;
-      // Each subsequent point follows the previous
       for (let i = 1; i < pts.length; i++) {
         pts[i].x += (pts[i - 1].x - pts[i].x) * EASE;
         pts[i].y += (pts[i - 1].y - pts[i].y) * EASE;
       }
+      // trigger re-render
+      setTick((t) => (t + 1) % 1000000);
       if (mounted.current) raf.current = requestAnimationFrame(animate);
     };
 
@@ -45,9 +46,9 @@ export default function MouseTrail() {
     <div className="pointer-events-none fixed inset-0 z-[60]">
       {points.current.map((p, i) => {
         const t = i / (TRAIL_LENGTH - 1);
-        const size = 10 + (1 - t) * 10; // 10px -> 20px
-        const opacity = 0.1 + (1 - t) * 0.35; // 0.45 -> 0.1
-        const color = `rgba(13, 148, 136, ${opacity.toFixed(3)})`; // teal-600-ish
+        const size = 10 + (1 - t) * 10;
+        const opacity = 0.1 + (1 - t) * 0.35;
+        const color = `rgba(13, 148, 136, ${opacity.toFixed(3)})`;
         return (
           <span
             key={i}
