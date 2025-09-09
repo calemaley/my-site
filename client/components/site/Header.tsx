@@ -14,7 +14,16 @@ export default function Header() {
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
+          <div className="h-8 w-8 rounded-lg overflow-hidden bg-muted">
+            <video
+              className="h-full w-full object-cover"
+              src="https://cdn.builder.io/o/assets%2F21ac9049ad0c4a0a94806f8726fb4dc4%2Fc0c72f9c8af74dd1a83b5d37996f5388?alt=media&token=78a698b5-c3fb-4b3e-a6ca-d187733be85d&apiKey=21ac9049ad0c4a0a94806f8726fb4dc4"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          </div>
           <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-teal-600 to-cyan-600">
             Webora Agency
           </span>
