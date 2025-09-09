@@ -1,10 +1,10 @@
 import {
-  Card,
   CardHeader,
   CardTitle,
   CardDescription,
   CardContent,
 } from "@/components/ui/card";
+import PricingCard from "@/components/ui/pricing-card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 
@@ -40,13 +40,10 @@ export default function Pricing() {
         </h1>
         <div className="grid gap-6 lg:grid-cols-3 motion-safe:animate-fade-up">
           {plans.map((plan) => (
-            <Card
-              key={plan.name}
-              className={plan.highlight ? "border-teal-500 shadow-lg" : ""}
-            >
+            <PricingCard key={plan.name} highlight={plan.highlight}>
               <CardHeader>
                 <CardTitle className="flex items-baseline justify-between">
-                  <span>{plan.name}</span>
+                  <span className="tracking-tight">{plan.name}</span>
                   <span className="text-3xl font-extrabold">
                     {plan.price}
                     <span className="text-base font-medium text-muted-foreground">
@@ -70,11 +67,17 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Button className="mt-6 w-full rounded-full" variant="gradient" asChild>
-                  <a href={plan.url}>Get Started</a>
+                <Button
+                  className="mt-6 w-full rounded-full"
+                  variant="gradient"
+                  asChild
+                >
+                  <a href={plan.url} target="_blank" rel="noopener noreferrer">
+                    Get Started
+                  </a>
                 </Button>
               </CardContent>
-            </Card>
+            </PricingCard>
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
