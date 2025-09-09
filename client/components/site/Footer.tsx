@@ -1,0 +1,52 @@
+import { Link } from "react-router-dom";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Mail, Phone, Facebook, Twitter, Linkedin } from "lucide-react";
+
+export default function Footer() {
+  return (
+    <footer className="border-t bg-gradient-to-b from-background to-background">
+      <div className="container py-12 grid gap-10 md:grid-cols-4">
+        <div className="space-y-4 md:col-span-2">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
+            <span className="text-xl font-extrabold tracking-tight">NovaSuite</span>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-prose">
+            We build modern, conversion-focused websites with CRM, live chat, analytics, and more — everything you need to turn visitors into customers.
+          </p>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground">
+            <Mail className="h-4 w-4" /> <a href="mailto:hello@novasuite.io" className="hover:underline">hello@novasuite.io</a>
+            <span className="mx-2">·</span>
+            <Phone className="h-4 w-4" /> <a href="tel:+15551234567" className="hover:underline">(555) 123-4567</a>
+          </div>
+          <div className="flex items-center gap-4 pt-2">
+            <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-foreground"><Facebook className="h-5 w-5" /></a>
+            <a href="#" aria-label="Twitter" className="text-muted-foreground hover:text-foreground"><Twitter className="h-5 w-5" /></a>
+            <a href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-foreground"><Linkedin className="h-5 w-5" /></a>
+          </div>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3">Quick Links</h4>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/" className="hover:underline">Home</Link></li>
+            <li><Link to="/features" className="hover:underline">Features</Link></li>
+            <li><Link to="/pricing" className="hover:underline">Pricing</Link></li>
+            <li><Link to="/contact" className="hover:underline">Contact</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3">Newsletter</h4>
+          <p className="text-sm text-muted-foreground mb-3">Get tips on growing traffic, converting leads, and scaling your business.</p>
+          <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
+            <Input type="email" placeholder="Your email" required />
+            <Button className="rounded-full" variant="gradient" type="submit">Subscribe</Button>
+          </form>
+        </div>
+      </div>
+      <div className="border-t py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} NovaSuite. All rights reserved.
+      </div>
+    </footer>
+  );
+}

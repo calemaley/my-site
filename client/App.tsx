@@ -8,6 +8,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Placeholder from "./pages/Placeholder";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
 
 const queryClient = new QueryClient();
 
@@ -17,11 +20,16 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Header />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/features" element={<Placeholder title="Features" />} />
+          <Route path="/pricing" element={<Placeholder title="Pricing" />} />
+          <Route path="/contact" element={<Placeholder title="Contact" />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -1,0 +1,47 @@
+import { Link, NavLink } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { to: "/", label: "Home" },
+  { to: "/features", label: "Features" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
+          <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-teal-600 to-cyan-600">
+            NovaSuite
+          </span>
+        </Link>
+        <nav className="hidden md:flex items-center gap-6 text-sm">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                cn(
+                  "transition-colors hover:text-foreground/80",
+                  isActive ? "text-foreground" : "text-foreground/70",
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" className="hidden md:inline-flex">Book a Demo</Button>
+          <Button className="rounded-full" variant="gradient">
+            Get Started
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
