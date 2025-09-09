@@ -13,7 +13,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
           <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-teal-600 to-cyan-600">
             Webora Agency
@@ -26,7 +26,7 @@ export default function Header() {
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  "transition-colors hover:text-foreground/80",
+                  "transition-colors hover:text-foreground/80 hover:underline underline-offset-4 decoration-teal-500",
                   isActive ? "text-foreground" : "text-foreground/70",
                 )
               }
@@ -36,8 +36,8 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Button className="rounded-full" variant="gradient">
-            Get Started
+          <Button className="rounded-full" variant="gradient" asChild>
+            <Link to="/pricing">Get Started</Link>
           </Button>
         </div>
       </div>
