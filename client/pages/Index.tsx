@@ -45,7 +45,6 @@ export default function Index() {
               <Button size="lg" className="rounded-full px-6" variant="gradient">
                 Get Started <ArrowRight className="ml-1 h-4 w-4" />
               </Button>
-              <Button size="lg" className="rounded-full px-6" variant="outline">Book a Demo</Button>
             </div>
             <div className="flex items-center gap-6 pt-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-teal-500" /> No free trial — real results</div>
@@ -54,11 +53,8 @@ export default function Index() {
           </div>
           <div className="relative">
             <div className="relative mx-auto w-full max-w-xl rounded-2xl border bg-card p-3 shadow-xl">
-              <div className="aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-br from-sky-500/20 via-teal-500/20 to-cyan-500/20">
-                <svg viewBox="0 0 1440 320" className="h-full w-full opacity-70">
-                  <path fill="currentColor" className="text-sky-500/50" d="M0,64L48,69.3C96,75,192,85,288,85.3C384,85,480,75,576,90.7C672,107,768,149,864,165.3C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" />
-                  <path fill="currentColor" className="text-teal-500/50" d="M0,192L48,170.7C96,149,192,107,288,112C384,117,480,171,576,170.7C672,171,768,117,864,96C960,75,1056,85,1152,112C1248,139,1344,181,1392,202.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" />
-                </svg>
+              <div className="aspect-video w-full overflow-hidden rounded-xl">
+                <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1600&auto=format&fit=crop" alt="AI-powered analytics dashboard" className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.01]" loading="lazy" />
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                 {[
@@ -226,7 +222,7 @@ export default function Index() {
             {[
               {
                 quote:
-                  "Since switching to NovaSuite, our leads tripled in 2 months.",
+                  "Since switching to Webora Agency, our leads tripled in 2 months.",
                 author: "Sarah M.",
                 role: "Real Estate Agency",
               },
@@ -354,7 +350,7 @@ export default function Index() {
           </p>
           <div className="mt-6 flex justify-center">
             <Button size="lg" className="rounded-full px-8" variant="gradient">
-              Book a Demo Today
+              Get Started Today
             </Button>
           </div>
         </div>
