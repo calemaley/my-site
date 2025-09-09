@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
-interface Point { x: number; y: number; }
+interface Point {
+  x: number;
+  y: number;
+}
 
 const TRAIL_LENGTH = 14;
 const EASE = 0.25;
 
 export default function MouseTrail() {
   const target = useRef<Point>({ x: 0, y: 0 });
-  const points = useRef<Point[]>(Array.from({ length: TRAIL_LENGTH }, () => ({ x: 0, y: 0 })));
+  const points = useRef<Point[]>(
+    Array.from({ length: TRAIL_LENGTH }, () => ({ x: 0, y: 0 })),
+  );
   const raf = useRef<number | null>(null);
   const mounted = useRef(false);
   const [, setTick] = useState(0);

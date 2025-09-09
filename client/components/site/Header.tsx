@@ -13,7 +13,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]">
+        <Link
+          to="/"
+          className="flex items-center gap-2 transition-transform duration-200 hover:scale-[1.02]"
+        >
           <div className="h-8 w-8 rounded-lg overflow-hidden bg-muted">
             <video
               className="h-full w-full object-cover"

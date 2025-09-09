@@ -6,7 +6,12 @@ interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-export default function PricingCard({ highlight, className, children, ...rest }: PricingCardProps) {
+export default function PricingCard({
+  highlight,
+  className,
+  children,
+  ...rest
+}: PricingCardProps) {
   const ref = React.useRef<HTMLDivElement>(null);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -37,10 +42,7 @@ export default function PricingCard({ highlight, className, children, ...rest }:
       ref={ref}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className={cn(
-        "group relative [perspective:1200px]",
-        className,
-      )}
+      className={cn("group relative [perspective:1200px]", className)}
       {...rest}
     >
       {/* Glow following cursor */}
@@ -81,11 +83,12 @@ export default function PricingCard({ highlight, className, children, ...rest }:
           }}
         />
         {/* sparkle */}
-        <div aria-hidden className="pointer-events-none absolute -right-6 -top-6 h-16 w-16 rounded-full bg-teal-400/10 blur-xl group-hover:animate-pulse" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-6 -top-6 h-16 w-16 rounded-full bg-teal-400/10 blur-xl group-hover:animate-pulse"
+        />
 
-        <div className="relative p-6">
-          {children}
-        </div>
+        <div className="relative p-6">{children}</div>
       </div>
     </div>
   );

@@ -411,7 +411,12 @@ export default function Index() {
             that happen.
           </p>
           <div className="mt-6 flex justify-center">
-            <Button size="lg" className="rounded-full px-8" variant="gradient" asChild>
+            <Button
+              size="lg"
+              className="rounded-full px-8"
+              variant="gradient"
+              asChild
+            >
               <Link to="/pricing">Get Started Today</Link>
             </Button>
           </div>

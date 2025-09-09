@@ -66,7 +66,9 @@ export default function Features() {
                   <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-teal-500/10">
                     <CheckCircle2 className="h-5 w-5 text-teal-600" />
                   </div>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight">{b}</h3>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                    {b}
+                  </h3>
                   <p className="text-sm text-muted-foreground">
                     Delivered with best practices and performance in mind.
                   </p>
@@ -76,7 +78,8 @@ export default function Features() {
                 <>
                   <h3 className="text-xl font-semibold">{b}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Clean code, fast load times, and responsive by default. Built to convert and scale.
+                    Clean code, fast load times, and responsive by default.
+                    Built to convert and scale.
                   </p>
                 </>
               }

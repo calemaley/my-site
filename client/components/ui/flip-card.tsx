@@ -8,9 +8,20 @@ export interface FlipCardProps {
   direction?: "x" | "y";
 }
 
-export function FlipCard({ front, back, className, direction = "y" }: FlipCardProps) {
-  const rotateClass = direction === "x" ? "group-hover:[transform:rotateX(180deg)]" : "group-hover:[transform:rotateY(180deg)]";
-  const backRotate = direction === "x" ? "[transform:rotateX(180deg)]" : "[transform:rotateY(180deg)]";
+export function FlipCard({
+  front,
+  back,
+  className,
+  direction = "y",
+}: FlipCardProps) {
+  const rotateClass =
+    direction === "x"
+      ? "group-hover:[transform:rotateX(180deg)]"
+      : "group-hover:[transform:rotateY(180deg)]";
+  const backRotate =
+    direction === "x"
+      ? "[transform:rotateX(180deg)]"
+      : "[transform:rotateY(180deg)]";
 
   return (
     <div className={cn("group [perspective:1000px]", className)}>
@@ -23,7 +34,12 @@ export function FlipCard({ front, back, className, direction = "y" }: FlipCardPr
         <div className="absolute inset-0 [backface-visibility:hidden] p-6 flex flex-col items-center justify-center text-center">
           {front}
         </div>
-        <div className={cn("absolute inset-0 p-6 flex flex-col items-center justify-center text-center [backface-visibility:hidden]", backRotate)}>
+        <div
+          className={cn(
+            "absolute inset-0 p-6 flex flex-col items-center justify-center text-center [backface-visibility:hidden]",
+            backRotate,
+          )}
+        >
           {back}
         </div>
       </div>
