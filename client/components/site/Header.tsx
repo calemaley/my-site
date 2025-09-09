@@ -16,7 +16,7 @@ export default function Header() {
         <Link to="/" className="flex items-center gap-2">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
           <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-teal-600 to-cyan-600">
-            NovaSuite
+            Webora Agency
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm">
@@ -36,7 +36,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <Button variant="ghost" className="hidden md:inline-flex">Book a Demo</Button>
           <Button className="rounded-full" variant="gradient">
             Get Started
           </Button>

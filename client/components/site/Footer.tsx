@@ -10,13 +10,13 @@ export default function Footer() {
         <div className="space-y-4 md:col-span-2">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-500" />
-            <span className="text-xl font-extrabold tracking-tight">NovaSuite</span>
+            <span className="text-xl font-extrabold tracking-tight">Webora Agency</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-prose">
             We build modern, conversion-focused websites with CRM, live chat, analytics, and more — everything you need to turn visitors into customers.
           </p>
           <div className="flex items-center gap-3 text-sm text-muted-foreground">
-            <Mail className="h-4 w-4" /> <a href="mailto:hello@novasuite.io" className="hover:underline">hello@novasuite.io</a>
+            <Mail className="h-4 w-4" /> <a href="mailto:hello@webora.agency" className="hover:underline">hello@webora.agency</a>
             <span className="mx-2">·</span>
             <Phone className="h-4 w-4" /> <a href="tel:+15551234567" className="hover:underline">(555) 123-4567</a>
           </div>
@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} NovaSuite. All rights reserved.
+        © {new Date().getFullYear()} Webora Agency. All rights reserved.
       </div>
     </footer>
   );
