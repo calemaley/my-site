@@ -4,6 +4,7 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import FlipCard from "@/components/ui/flip-card";
 import {
   CheckCircle2,
   MonitorSmartphone,
@@ -43,7 +44,7 @@ export default function Features() {
         </h1>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 motion-safe:animate-fade-up">
           {features.map(({ icon: Icon, title, desc }) => (
-            <Card key={title} className="transition-all hover:shadow-lg">
+            <Card key={title}>
               <CardHeader>
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500/20 via-teal-500/20 to-cyan-500/20">
                   <Icon className="h-5 w-5 text-teal-600" />
@@ -57,17 +58,29 @@ export default function Features() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-3 motion-safe:animate-fade-up">
           {["Fast setup", "SEO optimized", "Responsive by default"].map((b) => (
-            <Card key={b} className="text-center">
-              <CardHeader>
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-teal-500/10">
-                  <CheckCircle2 className="h-5 w-5 text-teal-600" />
-                </div>
-                <CardTitle className="mt-2 text-xl">{b}</CardTitle>
-                <CardDescription>
-                  Delivered with best practices and performance in mind.
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <FlipCard
+              key={b}
+              className="text-center"
+              front={
+                <>
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-teal-500/10">
+                    <CheckCircle2 className="h-5 w-5 text-teal-600" />
+                  </div>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">{b}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Delivered with best practices and performance in mind.
+                  </p>
+                </>
+              }
+              back={
+                <>
+                  <h3 className="text-xl font-semibold">{b}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Clean code, fast load times, and responsive by default. Built to convert and scale.
+                  </p>
+                </>
+              }
+            />
           ))}
         </div>
       </div>
