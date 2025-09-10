@@ -29,7 +29,7 @@ export default function Header() {
               playsInline
             />
           </div>
-          <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-teal-600 to-cyan-600">
+          <span className="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-[linear-gradient(to_right,var(--brand-from),var(--brand-via),var(--brand-to))]">
             Webora Agency
           </span>
         </Link>

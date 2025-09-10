@@ -41,6 +41,8 @@ export default function CommandMenu() {
   React.useEffect(() => {
     const saved = localStorage.getItem("theme");
     if (saved === "dark") document.documentElement.classList.add("dark");
+    const savedBrand = localStorage.getItem("brand");
+    if (savedBrand) document.documentElement.setAttribute("data-brand", savedBrand);
   }, []);
 
   if (!open) return null;
@@ -93,6 +95,24 @@ export default function CommandMenu() {
                 className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
               >
                 Toggle Theme
+              </CommandPrimitive.Item>
+              <CommandPrimitive.Item
+                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "teal"); localStorage.setItem("brand", "teal"); })}
+                className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
+              >
+                Brand: Teal
+              </CommandPrimitive.Item>
+              <CommandPrimitive.Item
+                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "violet"); localStorage.setItem("brand", "violet"); })}
+                className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
+              >
+                Brand: Violet
+              </CommandPrimitive.Item>
+              <CommandPrimitive.Item
+                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "amber"); localStorage.setItem("brand", "amber"); })}
+                className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
+              >
+                Brand: Amber
               </CommandPrimitive.Item>
               <CommandPrimitive.Item
                 onSelect={() =>

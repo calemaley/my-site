@@ -37,6 +37,7 @@ function InnerApp() {
 }
 
 import MouseTrail from "@/components/site/MouseTrail";
+import SiteToggles from "@/components/site/SiteToggles";
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -46,6 +47,7 @@ const App = () => (
       <BrowserRouter>
         <MouseTrail />
         <InnerApp />
+        <SiteToggles />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

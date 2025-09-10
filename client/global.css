@@ -96,6 +96,40 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+
+  /* Brand color variables (default: teal) */
+  :root {
+    --brand-from: #0ea5e9; /* sky-500 */
+    --brand-via: #14b8a6; /* teal-500 */
+    --brand-to: #06b6d4; /* cyan-500 */
+    --brand-from-hover: #0284c7; /* sky-600 */
+    --brand-via-hover: #0d9488; /* teal-600 */
+    --brand-to-hover: #0891b2; /* cyan-600 */
+  }
+
+  /* Violet brand */
+  [data-brand="violet"] {
+    --primary: 262 83% 58%;
+    --ring: 262 83% 58%;
+    --brand-from: #8b5cf6; /* violet-500 */
+    --brand-via: #a78bfa; /* violet-400 */
+    --brand-to: #7c3aed; /* violet-600 */
+    --brand-from-hover: #7c3aed; /* violet-600 */
+    --brand-via-hover: #8b5cf6; /* violet-500 */
+    --brand-to-hover: #6d28d9; /* violet-700 */
+  }
+
+  /* Amber brand */
+  [data-brand="amber"] {
+    --primary: 38 92% 50%;
+    --ring: 38 92% 50%;
+    --brand-from: #f59e0b; /* amber-500 */
+    --brand-via: #fbbf24; /* amber-400 */
+    --brand-to: #d97706; /* amber-600 */
+    --brand-from-hover: #d97706; /* amber-600 */
+    --brand-via-hover: #f59e0b; /* amber-500 */
+    --brand-to-hover: #b45309; /* amber-700 */
+  }
 }
 
 @layer base {
