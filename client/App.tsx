@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import Features from "./pages/Features";
 import Pricing from "./pages/Pricing";
 import Contact from "./pages/Contact";
+import Vibasic from "./pages/Vibasic";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 
