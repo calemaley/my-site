@@ -46,6 +46,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <MouseTrail />
+        <VisitTracker />
         <InnerApp />
         <SiteToggles />
       </BrowserRouter>
