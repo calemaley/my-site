@@ -6,13 +6,31 @@ import { toast } from "sonner";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const form = e.currentTarget;
+      const fd = new FormData(form);
+      const payload = {
+        firstName: String(fd.get("firstName") || ""),
+        lastName: String(fd.get("lastName") || ""),
+        email: String(fd.get("email") || ""),
+        company: String(fd.get("company") || ""),
+        message: String(fd.get("message") || ""),
+      };
+      await fetch("/api/track/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
       toast.success("Thanks! We'll be in touch shortly.");
-    }, 600);
+      form.reset();
+    } catch (err) {
+      toast.error("Failed to send. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
