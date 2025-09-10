@@ -47,9 +47,9 @@ export default function Contact() {
             <Input name="firstName" placeholder="First name" required />
             <Input name="lastName" placeholder="Last name" required />
           </div>
-          <Input type="email" placeholder="Email address" required />
-          <Input placeholder="Company (optional)" />
-          <Textarea placeholder="How can we help?" rows={6} required />
+          <Input name="email" type="email" placeholder="Email address" required />
+          <Input name="company" placeholder="Company (optional)" />
+          <Textarea name="message" placeholder="How can we help?" rows={6} required />
           <Button
             type="submit"
             className="rounded-full"
