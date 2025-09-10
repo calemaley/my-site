@@ -94,8 +94,24 @@ export default function Footer() {
             Get tips on growing traffic, converting leads, and scaling your
             business.
           </p>
-          <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
-            <Input type="email" placeholder="Your email" required />
+          <form
+            className="flex gap-2"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = e.currentTarget as HTMLFormElement;
+              const email = (new FormData(form).get("email") || "").toString();
+              if (!email) return;
+              try {
+                await fetch("/api/track/newsletter", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email }),
+                });
+                form.reset();
+              } catch {}
+            }}
+          >
+            <Input name="email" type="email" placeholder="Your email" required />
             <Button className="rounded-full" variant="gradient" type="submit">
               Subscribe
             </Button>
