@@ -1,6 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Command } from "lucide-react";
+import CommandMenu from "@/components/site/CommandMenu";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -48,11 +50,21 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <Button
+            variant="ghost"
+            className="hidden md:inline-flex"
+            onClick={() => window.dispatchEvent(new Event("open-cmdk"))}
+          >
+            <Command className="mr-2 h-4 w-4" />
+            <span className="text-sm">Search</span>
+            <kbd className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">⌘K</kbd>
+          </Button>
           <Button className="rounded-full" variant="gradient" asChild>
             <Link to="/pricing">Get Started</Link>
           </Button>
         </div>
       </div>
+      <CommandMenu />
     </header>
   );
 }
