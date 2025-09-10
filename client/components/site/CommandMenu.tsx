@@ -11,7 +11,10 @@ export default function CommandMenu() {
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const isMac = navigator.platform.toUpperCase().includes("MAC");
-      if ((isMac && e.metaKey && e.key.toLowerCase() === "k") || (!isMac && e.ctrlKey && e.key.toLowerCase() === "k")) {
+      if (
+        (isMac && e.metaKey && e.key.toLowerCase() === "k") ||
+        (!isMac && e.ctrlKey && e.key.toLowerCase() === "k")
+      ) {
         e.preventDefault();
         setOpen((v) => !v);
       }
@@ -42,7 +45,8 @@ export default function CommandMenu() {
     const saved = localStorage.getItem("theme");
     if (saved === "dark") document.documentElement.classList.add("dark");
     const savedBrand = localStorage.getItem("brand");
-    if (savedBrand) document.documentElement.setAttribute("data-brand", savedBrand);
+    if (savedBrand)
+      document.documentElement.setAttribute("data-brand", savedBrand);
   }, []);
 
   if (!open) return null;
@@ -97,19 +101,40 @@ export default function CommandMenu() {
                 Toggle Theme
               </CommandPrimitive.Item>
               <CommandPrimitive.Item
-                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "teal"); localStorage.setItem("brand", "teal"); })}
+                onSelect={() =>
+                  run(() => {
+                    document.documentElement.setAttribute("data-brand", "teal");
+                    localStorage.setItem("brand", "teal");
+                  })
+                }
                 className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
               >
                 Brand: Teal
               </CommandPrimitive.Item>
               <CommandPrimitive.Item
-                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "violet"); localStorage.setItem("brand", "violet"); })}
+                onSelect={() =>
+                  run(() => {
+                    document.documentElement.setAttribute(
+                      "data-brand",
+                      "violet",
+                    );
+                    localStorage.setItem("brand", "violet");
+                  })
+                }
                 className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
               >
                 Brand: Violet
               </CommandPrimitive.Item>
               <CommandPrimitive.Item
-                onSelect={() => run(() => { document.documentElement.setAttribute("data-brand", "amber"); localStorage.setItem("brand", "amber"); })}
+                onSelect={() =>
+                  run(() => {
+                    document.documentElement.setAttribute(
+                      "data-brand",
+                      "amber",
+                    );
+                    localStorage.setItem("brand", "amber");
+                  })
+                }
                 className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
               >
                 Brand: Amber
@@ -144,7 +169,11 @@ export default function CommandMenu() {
               ].map((p) => (
                 <CommandPrimitive.Item
                   key={p.href}
-                  onSelect={() => run(() => window.open(p.href, "_blank", "noopener,noreferrer"))}
+                  onSelect={() =>
+                    run(() =>
+                      window.open(p.href, "_blank", "noopener,noreferrer"),
+                    )
+                  }
                   className="cursor-pointer rounded-md px-3 py-2 text-sm aria-selected:bg-teal-500/10"
                 >
                   {p.label}

@@ -57,7 +57,9 @@ export default function Header() {
           >
             <Command className="mr-2 h-4 w-4" />
             <span className="text-sm">Search</span>
-            <kbd className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">⌘K</kbd>
+            <kbd className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+              ⌘K
+            </kbd>
           </Button>
           <Button className="rounded-full" variant="gradient" asChild>
             <Link to="/pricing">Get Started</Link>

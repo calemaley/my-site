@@ -14,7 +14,9 @@ function toggleTheme() {
 }
 
 export default function SiteToggles() {
-  const [brand, setBrandState] = React.useState<"teal" | "violet" | "amber">("teal");
+  const [brand, setBrandState] = React.useState<"teal" | "violet" | "amber">(
+    "teal",
+  );
   const [isDark, setIsDark] = React.useState(false);
 
   React.useEffect(() => {
@@ -29,17 +31,33 @@ export default function SiteToggles() {
   }, []);
 
   const cycleBrand = () => {
-    const next = brand === "teal" ? "violet" : brand === "violet" ? "amber" : "teal";
+    const next =
+      brand === "teal" ? "violet" : brand === "violet" ? "amber" : "teal";
     setBrand(next);
     setBrandState(next);
   };
 
   return (
     <div className="fixed bottom-4 right-4 z-[65] flex flex-col gap-2">
-      <Button size="icon" variant="secondary" className="rounded-full shadow-md" onClick={() => { toggleTheme(); setIsDark(!isDark); }} aria-label="Toggle theme">
+      <Button
+        size="icon"
+        variant="secondary"
+        className="rounded-full shadow-md"
+        onClick={() => {
+          toggleTheme();
+          setIsDark(!isDark);
+        }}
+        aria-label="Toggle theme"
+      >
         {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </Button>
-      <Button size="icon" variant="secondary" className="rounded-full shadow-md" onClick={cycleBrand} aria-label="Cycle brand color">
+      <Button
+        size="icon"
+        variant="secondary"
+        className="rounded-full shadow-md"
+        onClick={cycleBrand}
+        aria-label="Cycle brand color"
+      >
         <Palette className="h-4 w-4" />
       </Button>
     </div>
