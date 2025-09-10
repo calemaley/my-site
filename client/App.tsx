@@ -38,6 +38,7 @@ function InnerApp() {
 
 import MouseTrail from "@/components/site/MouseTrail";
 import SiteToggles from "@/components/site/SiteToggles";
+import VisitTracker from "@/components/site/VisitTracker";
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
