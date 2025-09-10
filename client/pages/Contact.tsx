@@ -44,8 +44,8 @@ export default function Contact() {
           className="space-y-4 motion-safe:animate-fade-up"
         >
           <div className="grid gap-4 md:grid-cols-2">
-            <Input placeholder="First name" required />
-            <Input placeholder="Last name" required />
+            <Input name="firstName" placeholder="First name" required />
+            <Input name="lastName" placeholder="Last name" required />
           </div>
           <Input type="email" placeholder="Email address" required />
           <Input placeholder="Company (optional)" />
