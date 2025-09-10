@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import TiltCard from "@/components/ui/tilt-card";
 import {
   Accordion,
   AccordionContent,
