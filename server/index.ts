@@ -7,7 +7,15 @@ export function createServer() {
   const app = express();
 
   // In-memory stores (ephemeral)
-  type Contact = { id: string; firstName: string; lastName: string; email: string; company?: string; message: string; ts: number };
+  type Contact = {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    company?: string;
+    message: string;
+    ts: number;
+  };
   type Newsletter = { id: string; email: string; ts: number };
 
   const contacts: Contact[] = [];
@@ -22,7 +30,10 @@ export function createServer() {
 
   const stats = () => ({
     contacts: { count: contacts.length, latest: contacts.slice(-5).reverse() },
-    newsletters: { count: newsletters.length, latest: newsletters.slice(-5).reverse() },
+    newsletters: {
+      count: newsletters.length,
+      latest: newsletters.slice(-5).reverse(),
+    },
     visits: { total: totalVisits, online: countOnline() },
   });
 
@@ -92,7 +103,11 @@ export function createServer() {
   app.post("/api/track/newsletter", (req, res) => {
     const { email } = req.body || {};
     if (!email) return res.status(400).json({ error: "Missing email" });
-    const item: Newsletter = { id: Math.random().toString(36).slice(2), email, ts: now() };
+    const item: Newsletter = {
+      id: Math.random().toString(36).slice(2),
+      email,
+      ts: now(),
+    };
     newsletters.push(item);
     broadcast();
     res.json({ ok: true });
@@ -114,7 +129,9 @@ export function createServer() {
     res.json({ ok: true });
   });
 
-  const ADMIN_TOKEN = Buffer.from(`calebfundi908Q@2025:calebfundi908Q@2026`).toString("base64");
+  const ADMIN_TOKEN = Buffer.from(
+    `calebfundi908Q@2025:calebfundi908Q@2026`,
+  ).toString("base64");
   const isAuthed = (req: express.Request) => {
     const hdr = String(req.headers["x-admin-token"] || "");
     const q = String((req.query?.token as string) || "");
@@ -133,7 +150,9 @@ export function createServer() {
     res.setHeader("Connection", "keep-alive");
     res.flushHeaders?.();
     sseClients.add(res);
-    res.write(`data: ${JSON.stringify({ type: "stats", payload: stats() })}\n\n`);
+    res.write(
+      `data: ${JSON.stringify({ type: "stats", payload: stats() })}\n\n`,
+    );
     req.on("close", () => {
       sseClients.delete(res);
       res.end();

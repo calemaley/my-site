@@ -71,7 +71,9 @@ export default function Header() {
                     playsInline
                   />
                 </div>
-                <span className="text-lg font-extrabold tracking-tight">Webora Agency</span>
+                <span className="text-lg font-extrabold tracking-tight">
+                  Webora Agency
+                </span>
               </div>
               <div className="grid gap-2 text-sm">
                 {navItems.map((item) => (
@@ -81,7 +83,9 @@ export default function Header() {
                     className={({ isActive }) =>
                       cn(
                         "rounded-md px-3 py-2 transition-colors hover:bg-accent hover:text-accent-foreground",
-                        isActive ? "bg-accent text-accent-foreground" : "text-foreground/80",
+                        isActive
+                          ? "bg-accent text-accent-foreground"
+                          : "text-foreground/80",
                       )
                     }
                   >
@@ -90,7 +94,10 @@ export default function Header() {
                 ))}
               </div>
               <div className="mt-4 grid gap-2">
-                <Button onClick={() => window.dispatchEvent(new Event("open-cmdk"))} variant="outline">
+                <Button
+                  onClick={() => window.dispatchEvent(new Event("open-cmdk"))}
+                  variant="outline"
+                >
                   Search ⌘K
                 </Button>
                 <Button className="rounded-full" variant="gradient" asChild>

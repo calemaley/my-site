@@ -137,7 +137,7 @@ export default function Index() {
                 title: "Visitor Analytics",
                 desc: "Track visitors in real time and see what drives conversions.",
               },
-            ].map(({ icon: Icon, title, desc }, i) => (
+            ].map(({ icon: Icon, title, desc }, i) =>
               i === 0 ? (
                 <TiltCard key={title}>
                   <div className="flex items-start gap-4">
@@ -145,8 +145,12 @@ export default function Index() {
                       <Icon className="h-5 w-5 text-teal-600" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-semibold leading-none tracking-tight">{title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{desc}</p>
+                      <h3 className="text-2xl font-semibold leading-none tracking-tight">
+                        {title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {desc}
+                      </p>
                     </div>
                   </div>
                 </TiltCard>
@@ -160,8 +164,8 @@ export default function Index() {
                     <CardDescription>{desc}</CardDescription>
                   </CardHeader>
                 </Card>
-              )
-            ))}
+              ),
+            )}
           </div>
         </div>
       </section>

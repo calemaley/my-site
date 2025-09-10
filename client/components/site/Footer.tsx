@@ -111,7 +111,12 @@ export default function Footer() {
               } catch {}
             }}
           >
-            <Input name="email" type="email" placeholder="Your email" required />
+            <Input
+              name="email"
+              type="email"
+              placeholder="Your email"
+              required
+            />
             <Button className="rounded-full" variant="gradient" type="submit">
               Subscribe
             </Button>

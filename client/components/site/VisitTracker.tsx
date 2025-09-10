@@ -4,7 +4,9 @@ function sid(): string {
   const k = "webora_sid";
   let v = localStorage.getItem(k);
   if (!v) {
-    v = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2);
+    v = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Math.random().toString(36).slice(2);
     localStorage.setItem(k, v);
   }
   return v;

@@ -1,10 +1,29 @@
 import * as React from "react";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
-interface ContactItem { id: string; firstName: string; lastName: string; email: string; company?: string; message: string; ts: number }
-interface NewsletterItem { id: string; email: string; ts: number }
+interface ContactItem {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  company?: string;
+  message: string;
+  ts: number;
+}
+interface NewsletterItem {
+  id: string;
+  email: string;
+  ts: number;
+}
 interface Stats {
   contacts: { count: number; latest: ContactItem[] };
   newsletters: { count: number; latest: NewsletterItem[] };
@@ -32,7 +51,9 @@ export default function Vibasic() {
       .then(setStats)
       .catch(() => setError("Unauthorized"));
 
-    const es = new EventSource(`/api/track/stream?token=${encodeURIComponent(token)}`);
+    const es = new EventSource(
+      `/api/track/stream?token=${encodeURIComponent(token)}`,
+    );
     es.onmessage = (ev) => {
       try {
         const { type, payload } = JSON.parse(ev.data);
@@ -69,19 +90,41 @@ export default function Vibasic() {
     return (
       <main className="py-16">
         <div className="container max-w-sm">
-          <h1 className="text-3xl font-extrabold tracking-tight text-center mb-6">Vibasic Login</h1>
-          <form onSubmit={onLogin} className="space-y-3 rounded-xl border bg-card p-6 shadow-sm">
+          <h1 className="text-3xl font-extrabold tracking-tight text-center mb-6">
+            Vibasic Login
+          </h1>
+          <form
+            onSubmit={onLogin}
+            className="space-y-3 rounded-xl border bg-card p-6 shadow-sm"
+          >
             <div>
               <label className="text-sm">Username</label>
-              <input name="username" defaultValue="" required className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm" />
+              <input
+                name="username"
+                defaultValue=""
+                required
+                className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm"
+              />
             </div>
             <div>
               <label className="text-sm">Password</label>
-              <input name="password" type="password" required className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm" />
+              <input
+                name="password"
+                type="password"
+                required
+                className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm"
+              />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <button className="w-full rounded-full bg-[linear-gradient(to_right,var(--brand-from),var(--brand-via),var(--brand-to))] px-4 py-2 text-white text-sm" type="submit">Login</button>
-            <p className="text-xs text-muted-foreground text-center">Hint: use provided credentials</p>
+            <button
+              className="w-full rounded-full bg-[linear-gradient(to_right,var(--brand-from),var(--brand-via),var(--brand-to))] px-4 py-2 text-white text-sm"
+              type="submit"
+            >
+              Login
+            </button>
+            <p className="text-xs text-muted-foreground text-center">
+              Hint: use provided credentials
+            </p>
           </form>
         </div>
       </main>
@@ -91,10 +134,19 @@ export default function Vibasic() {
   return (
     <main className="py-16">
       <div className="container">
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-8">Vibasic Admin</h1>
-        <p className="text-center text-sm text-muted-foreground mb-10">Live overview of contacts, newsletter subscriptions, and visitors.</p>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-8">
+          Vibasic Admin
+        </h1>
+        <p className="text-center text-sm text-muted-foreground mb-10">
+          Live overview of contacts, newsletter subscriptions, and visitors.
+        </p>
         <div className="mb-6 text-center">
-          <button onClick={onLogout} className="inline-flex items-center rounded-full border px-3 py-1 text-xs hover:bg-accent">Logout</button>
+          <button
+            onClick={onLogout}
+            className="inline-flex items-center rounded-full border px-3 py-1 text-xs hover:bg-accent"
+          >
+            Logout
+          </button>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           <Card className="text-center">
@@ -103,7 +155,9 @@ export default function Vibasic() {
               <CardDescription>All contact form submissions</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-4xl font-extrabold">{stats?.contacts.count ?? 0}</div>
+              <div className="text-4xl font-extrabold">
+                {stats?.contacts.count ?? 0}
+              </div>
             </CardContent>
           </Card>
           <Card className="text-center">
@@ -112,7 +166,9 @@ export default function Vibasic() {
               <CardDescription>Total newsletter signups</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-4xl font-extrabold">{stats?.newsletters.count ?? 0}</div>
+              <div className="text-4xl font-extrabold">
+                {stats?.newsletters.count ?? 0}
+              </div>
             </CardContent>
           </Card>
           <Card className="text-center">
@@ -121,7 +177,13 @@ export default function Vibasic() {
               <CardDescription>Online now / total visits</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-4xl font-extrabold">{stats?.visits.online ?? 0}<span className="text-base text-muted-foreground"> / {stats?.visits.total ?? 0}</span></div>
+              <div className="text-4xl font-extrabold">
+                {stats?.visits.online ?? 0}
+                <span className="text-base text-muted-foreground">
+                  {" "}
+                  / {stats?.visits.total ?? 0}
+                </span>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -137,16 +199,25 @@ export default function Vibasic() {
                 {(stats?.contacts.latest ?? []).map((c) => (
                   <div key={c.id} className="rounded-lg border p-3">
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold">{c.firstName} {c.lastName}</div>
-                      <Badge variant="secondary">{new Date(c.ts).toLocaleString()}</Badge>
+                      <div className="font-semibold">
+                        {c.firstName} {c.lastName}
+                      </div>
+                      <Badge variant="secondary">
+                        {new Date(c.ts).toLocaleString()}
+                      </Badge>
                     </div>
-                    <div className="text-sm text-muted-foreground">{c.email}{c.company ? ` • ${c.company}` : ""}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {c.email}
+                      {c.company ? ` • ${c.company}` : ""}
+                    </div>
                     <Separator className="my-2" />
                     <div className="text-sm">{c.message}</div>
                   </div>
                 ))}
                 {(!stats || stats.contacts.latest.length === 0) && (
-                  <div className="text-sm text-muted-foreground">No contacts yet.</div>
+                  <div className="text-sm text-muted-foreground">
+                    No contacts yet.
+                  </div>
                 )}
               </div>
             </CardContent>
@@ -160,13 +231,20 @@ export default function Vibasic() {
             <CardContent>
               <div className="space-y-3">
                 {(stats?.newsletters.latest ?? []).map((n) => (
-                  <div key={n.id} className="flex items-center justify-between rounded-lg border p-3 text-sm">
+                  <div
+                    key={n.id}
+                    className="flex items-center justify-between rounded-lg border p-3 text-sm"
+                  >
                     <span>{n.email}</span>
-                    <Badge variant="secondary">{new Date(n.ts).toLocaleString()}</Badge>
+                    <Badge variant="secondary">
+                      {new Date(n.ts).toLocaleString()}
+                    </Badge>
                   </div>
                 ))}
                 {(!stats || stats.newsletters.latest.length === 0) && (
-                  <div className="text-sm text-muted-foreground">No subscriptions yet.</div>
+                  <div className="text-sm text-muted-foreground">
+                    No subscriptions yet.
+                  </div>
                 )}
               </div>
             </CardContent>

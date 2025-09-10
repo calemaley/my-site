@@ -5,7 +5,11 @@ interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-export default function TiltCard({ className, children, ...rest }: TiltCardProps) {
+export default function TiltCard({
+  className,
+  children,
+  ...rest
+}: TiltCardProps) {
   const ref = React.useRef<HTMLDivElement>(null);
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -30,10 +34,22 @@ export default function TiltCard({ className, children, ...rest }: TiltCardProps
   };
 
   return (
-    <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className={cn("group relative [perspective:1000px]", className)} {...rest}>
-      <div className={cn("relative rounded-xl border bg-card text-card-foreground shadow-md transition-transform duration-300 [transform-style:preserve-3d] [transform:rotateX(var(--ry,0))_rotateY(var(--rx,0))]")}
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      className={cn("group relative [perspective:1000px]", className)}
+      {...rest}
+    >
+      <div
+        className={cn(
+          "relative rounded-xl border bg-card text-card-foreground shadow-md transition-transform duration-300 [transform-style:preserve-3d] [transform:rotateX(var(--ry,0))_rotateY(var(--rx,0))]",
+        )}
       >
-        <div aria-hidden className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition group-hover:opacity-100 bg-[radial-gradient(160px_160px_at_var(--mx)_var(--my),theme(colors.teal.500/.15),transparent_60%)]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition group-hover:opacity-100 bg-[radial-gradient(160px_160px_at_var(--mx)_var(--my),theme(colors.teal.500/.15),transparent_60%)]"
+        />
         <div className="relative p-6">{children}</div>
       </div>
     </div>
