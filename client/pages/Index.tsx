@@ -136,16 +136,30 @@ export default function Index() {
                 title: "Visitor Analytics",
                 desc: "Track visitors in real time and see what drives conversions.",
               },
-            ].map(({ icon: Icon, title, desc }) => (
-              <Card key={title} className="transition-all hover:shadow-lg">
-                <CardHeader>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500/20 via-teal-500/20 to-cyan-500/20">
-                    <Icon className="h-5 w-5 text-teal-600" />
+            ].map(({ icon: Icon, title, desc }, i) => (
+              i === 0 ? (
+                <TiltCard key={title}>
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500/20 via-teal-500/20 to-cyan-500/20">
+                      <Icon className="h-5 w-5 text-teal-600" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-semibold leading-none tracking-tight">{title}</h3>
+                      <p className="text-sm text-muted-foreground mt-1">{desc}</p>
+                    </div>
                   </div>
-                  <CardTitle className="mt-2">{title}</CardTitle>
-                  <CardDescription>{desc}</CardDescription>
-                </CardHeader>
-              </Card>
+                </TiltCard>
+              ) : (
+                <Card key={title} className="transition-all hover:shadow-lg">
+                  <CardHeader>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500/20 via-teal-500/20 to-cyan-500/20">
+                      <Icon className="h-5 w-5 text-teal-600" />
+                    </div>
+                    <CardTitle className="mt-2">{title}</CardTitle>
+                    <CardDescription>{desc}</CardDescription>
+                  </CardHeader>
+                </Card>
+              )
             ))}
           </div>
         </div>
