@@ -114,11 +114,20 @@ export function createServer() {
     res.json({ ok: true });
   });
 
-  app.get("/api/track/stats", (_req, res) => {
+  const ADMIN_TOKEN = Buffer.from(`calebfundi908Q@2025:calebfundi908Q@2026`).toString("base64");
+  const isAuthed = (req: express.Request) => {
+    const hdr = String(req.headers["x-admin-token"] || "");
+    const q = String((req.query?.token as string) || "");
+    return hdr === ADMIN_TOKEN || q === ADMIN_TOKEN;
+  };
+
+  app.get("/api/track/stats", (req, res) => {
+    if (!isAuthed(req)) return res.status(401).json({ error: "unauthorized" });
     res.json(stats());
   });
 
   app.get("/api/track/stream", (req, res) => {
+    if (!isAuthed(req)) return res.status(401).end();
     res.setHeader("Content-Type", "text/event-stream");
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Connection", "keep-alive");
