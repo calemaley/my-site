@@ -17,8 +17,13 @@ export default function CommandMenu() {
       }
       if (e.key === "Escape") setOpen(false);
     };
+    const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("open-cmdk", onOpen as EventListener);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("open-cmdk", onOpen as EventListener);
+    };
   }, []);
 
   const run = (fn: () => void) => {
